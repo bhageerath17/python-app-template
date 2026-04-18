@@ -1,0 +1,89 @@
+[project]
+name = "my-app"
+version = "0.1.0"
+description = "Python app template with Streamlit, Plotly dashboards, and CLI tooling"
+requires-python = ">=3.11"
+
+dependencies = [
+    # Web & dashboards
+    "streamlit>=1.45",
+    "plotly>=6.0",
+
+    # Data & computation
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "polars>=1.30",
+
+    # HTTP & APIs
+    "requests>=2.32",
+    "httpx>=0.28",
+
+    # Config & environment
+    "python-dotenv>=1.0",
+    "tomli>=2.0; python_version < '3.12'",
+
+    # CLI
+    "click>=8.1",
+    "rich>=14.0",
+
+    # Database
+    "sqlalchemy>=2.0",
+
+    # Scheduling & background
+    "schedule>=1.2",
+
+    # Serialization
+    "orjson>=3.10",
+    "pydantic>=2.10",
+]
+
+[project.optional-dependencies]
+ml = [
+    "scikit-learn>=1.4",
+    "xgboost>=3.0",
+    "lightgbm>=4.6",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "ruff>=0.11",
+    "mypy>=1.15",
+    "pre-commit>=4.0",
+]
+
+[project.scripts]
+my-app = "app.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "ruff>=0.11",
+    "mypy>=1.15",
+    "pre-commit>=4.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
